@@ -1,0 +1,406 @@
+
+@import "tailwindcss";
+
+/* =========================================
+   1. ROBOTO FONT FAMILY
+========================================= */
+
+@font-face {
+  font-family: "Roboto";
+  src: url("/fonts/Roboto-Regular-webfont.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Roboto";
+  src: url("/fonts/Roboto-Light-webfont.woff") format("woff");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Roboto";
+  src: url("/fonts/Roboto-Medium-webfont.woff") format("woff");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Roboto";
+  src: url("/fonts/Roboto-Bold-webfont.woff") format("woff");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Roboto";
+  src: url("/fonts/Roboto-Black-webfont.woff") format("woff");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Roboto Condensed";
+  src: url("/fonts/Roboto-Condensed-webfont.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* =========================================
+   2. GLOBAL DESIGN VARIABLES
+========================================= */
+
+:root {
+  /* Font */
+  --font-primary: "Roboto", sans-serif;
+  --font-condensed: "Roboto Condensed", sans-serif;
+
+  /* Brand Colors */
+  --primary: #FA404E;
+  --primary-hover: #CF3442;
+
+  /* Background Colors */
+  --black: #000000;
+  --dark: #0B0B0B;
+  --dark-secondary: #131313;
+  --dark-tertiary: #1C1C1C;
+  --charcoal: #1A1A1A;
+  --light-gray: #F0F0F0;
+  --white: #FFFFFF;
+
+  /* Text Colors */
+  --heading-color: #FA404E;
+  --body-color: #414141;
+  --secondary-color: #929292;
+  --muted-color: #9B9B9B;
+
+  /* Typography */
+  --hero-size: 42px;
+  --h1-size: 38px;
+  --section-title-size: 40px;
+  --subheading-size: 20px;
+  --description-size: 17px;
+  --body-size: 15px;
+  --small-size: 14px;
+  --nav-size: 12px;
+
+  /* Line Heights */
+  --body-line-height: 22px;
+  --description-line-height: 25px;
+  --subheading-line-height: 28px;
+  --section-line-height: 40px;
+}
+
+/* =========================================
+   3. GLOBAL RESET & BODY
+========================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-primary);
+  font-size: var(--body-size);
+  font-weight: 400;
+  line-height: var(--body-line-height);
+  color: var(--body-color);
+  background-color: var(--white);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* =========================================
+   4. TYPOGRAPHY
+========================================= */
+
+h1, h2, h3, h4, h5, h6 {
+  margin-top: 0;
+  font-family: var(--font-primary);
+  font-weight: 300;
+}
+
+h1 {
+  font-size: var(--h1-size);
+  line-height: normal;
+  margin-bottom: 25px;
+}
+
+p {
+  font-size: var(--body-size);
+  line-height: var(--body-line-height);
+  font-weight: 400;
+  color: var(--body-color);
+  margin-bottom: 15px;
+}
+
+/* Hero Heading */
+
+.hero-title {
+  font-size: var(--hero-size);
+  line-height: normal;
+  font-weight: 300;
+}
+
+/* Section Heading */
+
+.section-title {
+  font-size: var(--section-title-size);
+  line-height: var(--section-line-height);
+  font-weight: 300;
+  color: var(--primary);
+}
+
+/* Subheading */
+
+.sub-heading {
+  font-size: var(--subheading-size);
+  line-height: var(--subheading-line-height);
+  font-weight: 300;
+}
+
+/* Description */
+
+.description {
+  font-size: var(--description-size);
+  line-height: var(--description-line-height);
+  font-weight: 300;
+  color: var(--body-color);
+}
+
+/* Small Subtitle */
+
+.sub-title {
+  font-size: var(--small-size);
+  font-weight: 700;
+  color: var(--black);
+  text-transform: uppercase;
+}
+
+/* =========================================
+   5. NAVIGATION
+========================================= */
+
+.nav-link {
+  font-size: var(--nav-size);
+  font-weight: 900;
+  color: var(--secondary-color);
+  text-transform: uppercase;
+  transition: color 0.3s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--primary);
+}
+
+/* =========================================
+   6. BUTTONS
+========================================= */
+
+.btn-primary {
+  display: inline-block;
+  padding: 14px 30px;
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--primary);
+  background: transparent;
+  border: 2px solid var(--primary);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background: var(--black);
+  color: var(--white);
+  border-color: var(--black);
+}
+
+/* =========================================
+   7. BACKGROUND UTILITIES
+========================================= */
+
+.bg-primary {
+  background-color: var(--primary);
+  color: var(--white);
+}
+
+.bg-black {
+  background-color: var(--black);
+}
+
+.bg-dark {
+  background-color: var(--dark);
+}
+
+.bg-dark-secondary {
+  background-color: var(--dark-secondary);
+}
+
+.bg-gray {
+  background-color: var(--light-gray);
+}
+
+/* =========================================
+   8. TEXT UTILITIES
+========================================= */
+
+.text-primary {
+  color: var(--primary);
+}
+
+.text-dark {
+  color: var(--body-color);
+}
+
+.text-muted {
+  color: var(--secondary-color);
+}
+
+.text-white {
+  color: var(--white);
+}
+
+/* =========================================
+   9. MARQUEE ANIMATION
+========================================= */
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 25s linear infinite;
+  width: max-content;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+.brand-marquee {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+.brand-marquee-track {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  animation: brand-scroll 25s linear infinite;
+}
+
+.brand-marquee-item {
+  flex: 0 0 200px;
+  height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 24px;
+}
+
+.brand-marquee-item img {
+  max-width: 100%;
+  max-height: 55px;
+  width: auto;
+  object-fit: contain;
+  opacity: 0.85;
+  transition: opacity 0.3s ease;
+}
+
+.brand-marquee-item img:hover {
+  opacity: 1;
+}
+
+.brand-marquee:hover .brand-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes brand-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* First Row: Left to Right */
+.brand-marquee-forward {
+  animation-direction: reverse;
+}
+
+/* Second Row: Right to Left */
+.brand-marquee-reverse {
+  animation-direction: normal;
+}
+
+/* =========================================
+   10. RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 768px) {
+  :root {
+    --hero-size: 32px;
+    --h1-size: 30px;
+    --section-title-size: 30px;
+    --subheading-size: 18px;
+    --description-size: 15px;
+  }
+}
+
+@media (max-width: 640px) {
+  .brand-marquee-item {
+    flex-basis: 150px;
+    height: 75px;
+    padding: 12px 18px;
+  }
+
+  .brand-marquee-item img {
+    max-height: 45px;
+  }
+}
+
+/* =========================================
+   11. ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-marquee-track,
+  .animate-marquee {
+    animation: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
